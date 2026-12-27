@@ -69,7 +69,8 @@ jobs:
         run: |
           choco install innosetup --no-progress -y
           version=$(python -c "import rehearsal; print(rehearsal.VERSION)")
-          MSYS_NO_PATHCONV=1 "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DVersion=$version" packaging/windows.iss
+          compiler=$(ls -d "/c/Program Files"*/"Inno Setup "*/ISCC.exe | tail -1)
+          MSYS_NO_PATHCONV=1 "$compiler" "/DVersion=$version" packaging/windows.iss
 
       - name: Make the Mac disk image
         if: runner.os == 'macOS'
