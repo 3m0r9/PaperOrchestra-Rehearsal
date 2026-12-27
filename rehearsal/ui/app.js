@@ -612,4 +612,5 @@ async function route() {
   main.focus({ preventScroll: true });
 }
 addEventListener("hashchange", route);
+setInterval(() => api("ping").catch(() => {}), 60000); // in a browser, this keeps the app open
 route();
