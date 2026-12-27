@@ -51,7 +51,7 @@ jobs:
       - run: pyinstaller --noconfirm packaging/app.spec
       - run: mkdir -p release
 
-      # Runs every kind of job inside the finished app, against a stand-in for the AI.
+      # Opens the real window, then runs every kind of job against a stand-in for the AI.
       - name: Test the packaged app
         run: |
           if [ "$RUNNER_OS" = "macOS" ]; then
@@ -59,7 +59,9 @@ jobs:
           else
             app="dist/PaperOrchestra Rehearsal/PaperOrchestra Rehearsal.exe"
           fi
-          "$app" --self-test report.txt && code=0 || code=$?
+          "$app" --window-test window.txt && code=0 || code=$?
+          cat window.txt
+          "$app" --self-test report.txt || code=$?
           cat report.txt
           exit $code
 
