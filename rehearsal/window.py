@@ -25,7 +25,8 @@ def _open(address, on_shown=None):
     webview.start(
         # Without WebView2, Windows would fall back to Internet Explorer.
         gui="edgechromium" if sys.platform == "win32" else None,
-        icon=str(paths.UI / "icon.png"),
+        # Windows and Mac use the app's own icon. Windows cannot load a PNG here: it ended the app.
+        icon=str(paths.UI / "icon.png") if sys.platform == "linux" else None,
     )
 
 
