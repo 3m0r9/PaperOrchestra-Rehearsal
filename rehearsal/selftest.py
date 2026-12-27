@@ -7,6 +7,7 @@ the AI providers and paper databases.
 
 import json
 import os
+import sys
 import tempfile
 import time
 import traceback
@@ -51,7 +52,13 @@ def checks(folder, report):
     from . import keys, latex, server, standin
 
     if "REHEARSAL_KEY_FILE" not in os.environ:
-        assert keys._store() is not None, "no password store"
+        store = keys._store()
+        assert store is not None, "no password store"
+        if sys.platform == "win32":  # a Mac without a user at the screen may wait for one here
+            entry = ("PaperOrchestra Rehearsal self-test", "test")
+            store.set_password(*entry, "secret")
+            assert store.get_password(*entry) == "secret"
+            store.delete_password(*entry)
         report("password store")
     os.environ["REHEARSAL_KEY_FILE"] = "1"
     for name in keys.ENV.values():

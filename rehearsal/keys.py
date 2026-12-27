@@ -61,7 +61,7 @@ def put(name, value):
     if store := _store():
         store.set_password(APP_NAME, name, value)
         return
-    if sys.platform != "linux":
+    if sys.platform != "linux" and not os.environ.get("REHEARSAL_KEY_FILE"):
         raise RuntimeError("The system password store is not available.")
     saved = {**(read_json(_file(), {}) or {}), name: value}
     _file().touch(mode=0o600, exist_ok=True)
