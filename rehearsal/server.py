@@ -11,6 +11,7 @@ import re
 import secrets
 import shutil
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -27,6 +28,7 @@ FIGURES = {".pdf", ".png", ".jpg"}
 class App:
     def __init__(self):
         self.secret = secrets.token_urlsafe(32)
+        self.last_seen, self.seen = time.time(), set()  # signs of life from the page
         self.jobs = Jobs()
         self.uploads = config_dir() / "uploads"
         shutil.rmtree(self.uploads, ignore_errors=True)
@@ -304,6 +306,7 @@ class App:
         done = lambda f: lambda b: f(b) or {}  # noqa: E731
         return {
             "state": self.state,
+            "ping": lambda b: {},
             "connect": self.connect,
             "forget": self.forget,
             "scholar-key": self.set_scholar_key,
@@ -357,7 +360,11 @@ def handler(app):
 
         def allowed(self):
             cookies = dict(c.strip().split("=", 1) for c in self.headers.get("Cookie", "").split(";") if "=" in c)
-            return self.local() and hmac.compare_digest(cookies.get("rehearsal", "").encode(), app.secret.encode())
+            if not self.local() or not hmac.compare_digest(cookies.get("rehearsal", "").encode(), app.secret.encode()):
+                return False
+            app.last_seen = time.time()
+            app.seen.add(urlparse(self.path).path)
+            return True
 
         def do_GET(self):
             url = urlparse(self.path)
