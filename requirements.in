@@ -1,0 +1,16 @@
+# The app
+google-genai==3.12.0
+keyring
+pillow
+pypdfium2
+pywebview
+
+# Needed by the parts of PaperOrchestra the app uses
+json_repair
+numpy
+pydantic
+python-dotenv
+requests
+rich
+thefuzz
+tqdm

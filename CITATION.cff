@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you mention this app, please also cite PaperOrchestra, which it is built on.
+title: PaperOrchestra Rehearsal
+abstract: An unofficial desktop app that reviews, checks and helps revise research papers, built on PaperOrchestra.
+type: software
+version: 0.2.0
+date-released: "2026-12-27"
+license: Apache-2.0
+repository-code: https://github.com/3m0r9/PaperOrchestra-Rehearsal
+authors:
+  - family-names: Abulibda
+    given-names: Imran
+references:
+  - type: article
+    title: "PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing"
+    authors:
+      - { family-names: Song, given-names: Yiwen }
+      - { family-names: Song, given-names: Yale }
+      - { family-names: Pfister, given-names: Tomas }
+      - { family-names: Yoon, given-names: Jinsung }
+    year: 2026
+    url: https://arxiv.org/abs/2604.05018

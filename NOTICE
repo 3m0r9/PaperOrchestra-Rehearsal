@@ -1,0 +1,20 @@
+PaperOrchestra Rehearsal
+Copyright 2026 Imran Abulibda and the PaperOrchestra Rehearsal contributors
+
+Licensed under the Apache License, Version 2.0.
+
+This is an unofficial app. Google did not make it and does not endorse it.
+
+It is built on PaperOrchestra (https://github.com/google-research/paper-orchestra),
+Copyright 2026 Google LLC, Apache License 2.0. Those files are included unmodified in
+vendor/paper_orchestra. At run time the app replaces two of its helper modules and adds
+instructions to its refinement agent; see rehearsal/bridge.py and rehearsal/work.
+
+The app also contains:
+  Google Sans, SIL Open Font License 1.1, rehearsal/ui/fonts
+  Material Symbols, Apache License 2.0, rehearsal/ui/icons.svg
+
+The packaged app adds:
+  Tectonic, MIT License, https://tectonic-typesetting.github.io
+  PDFium through pypdfium2, Apache License 2.0 and BSD 3-Clause
+  Python and the packages listed in requirements.txt, under their own licences
