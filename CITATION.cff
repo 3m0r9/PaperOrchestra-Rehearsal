@@ -3,7 +3,7 @@ message: If you mention this app, please also cite PaperOrchestra, which it is b
 title: PaperOrchestra Rehearsal
 abstract: An unofficial desktop app that reviews, checks and helps revise research papers, built on PaperOrchestra.
 type: software
-version: 0.2.0
+version: 0.2.1
 date-released: "2026-12-27"
 license: Apache-2.0
 repository-code: https://github.com/3m0r9/PaperOrchestra-Rehearsal

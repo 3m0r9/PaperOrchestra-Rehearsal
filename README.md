@@ -176,7 +176,7 @@ pytest
 | `rehearsal/server.py` | Serves the window. It listens on this computer only and needs a secret |
 | `rehearsal/ui/` | The interface, in plain HTML, CSS and JavaScript |
 
-GitHub builds the Windows and Mac apps after every change and tests each from the inside. To make a release, change `VERSION` in `rehearsal/__init__.py` and `docs/release-notes.md`, wait until Build has passed, and run the **Release** workflow. It prepares a draft for you to publish.
+GitHub builds the Windows and Mac apps after every change and tests each from the inside. To make a release, change `VERSION` in `rehearsal/__init__.py` and `docs/release-notes.md`, wait until Build has passed, and run the **Release** workflow. It prepares a draft for you to publish, or updates the draft that is already there.
 
 </details>
 
