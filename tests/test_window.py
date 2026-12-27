@@ -12,7 +12,7 @@ def home(tmp_path, monkeypatch):
     monkeypatch.setattr(window, "QUIET", 0)
     opened = []
     monkeypatch.setattr(window.webbrowser, "open", lambda address: opened.append("browser"))
-    monkeypatch.setattr(window, "_open", lambda address, on_shown: (opened.append("window"), on_shown()))
+    monkeypatch.setattr(window, "_open", lambda address, on_shown, on_closed: (opened.append("window"), on_shown()))
     window.opened, window.note = opened, tmp_path / "config" / "window-failed.txt"
     return window
 
@@ -22,7 +22,7 @@ def test_a_working_window_leaves_no_note(home):
 
 
 def test_an_error_opens_the_browser(home, monkeypatch):
-    def broken(address, on_shown):
+    def broken(address, on_shown, on_closed):
         raise RuntimeError("no web view")
 
     monkeypatch.setattr(window, "_open", broken)
