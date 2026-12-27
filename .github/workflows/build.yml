@@ -36,6 +36,7 @@ jobs:
           - { os: macos-15, name: mac-apple-silicon }
           - { os: macos-15-intel, name: mac-intel }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
