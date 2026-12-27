@@ -1,0 +1,223 @@
+{
+  "job": {
+    "kind": "review",
+    "title": "Counting swifts with a balcony microphone",
+    "model": "an example",
+    "reviewers": 3,
+    "venue": "",
+    "panel": "specialists",
+    "closest_work": false
+  },
+  "result": {
+    "ok": true,
+    "review": {
+      "summary": "The paper trains a small audio network to count common swifts from a single cheap microphone on a balcony. It reports a mean error of 1.8 birds per ten minutes against counts made by two volunteers over one summer.",
+      "weaknesses": [
+        "All recordings come from one balcony in one city. The claim that the method \"works in urban areas\" needs at least a second site, or a narrower claim.",
+        "The two volunteers disagreed on 14% of the recordings, but the paper only reports the error against their average. Say how close the model is to each of them.",
+        "There is no simple baseline. Show what you get by counting calls above a loudness threshold, so readers can see what the network adds.",
+        "Train and test recordings are split at random, so clips from the same evening can land in both. Split by day and report the numbers again."
+      ],
+      "questions": [
+        "How does the model behave on days with rain or heavy traffic?",
+        "Why were recordings after 21:00 left out, when swifts are loudest around dusk?",
+        "Will the recordings and the volunteers' counts be published?"
+      ],
+      "limitations": [
+        "Calls tell you how many birds are calling, not how many are present. The paper mentions this once and should discuss it with the results."
+      ],
+      "strengths": [
+        "The setup costs very little and could be repeated by schools and local bird groups.",
+        "Error bars are shown for every result, and the volunteers' method is described clearly enough to copy.",
+        "The figure comparing dawn and dusk calls is easy to read and supports the main point."
+      ],
+      "scores": {
+        "Overall": [
+          5,
+          10
+        ],
+        "Soundness": [
+          2,
+          4
+        ],
+        "Presentation": [
+          3,
+          4
+        ],
+        "Contribution": [
+          2,
+          4
+        ],
+        "Confidence": [
+          4,
+          5
+        ]
+      },
+      "decision": "Reject"
+    },
+    "reviews": [
+      {
+        "summary": "A low-cost way to estimate swift activity from sound.",
+        "weaknesses": [
+          "One recording site cannot support a general claim about cities.",
+          "The random split probably makes the error look smaller than it is."
+        ],
+        "questions": [
+          "Will the recordings be published?"
+        ],
+        "limitations": [],
+        "strengths": [
+          "Cheap and easy to repeat."
+        ],
+        "scores": {
+          "Overall": [
+            5,
+            10
+          ],
+          "Soundness": [
+            2,
+            4
+          ],
+          "Presentation": [
+            3,
+            4
+          ]
+        },
+        "decision": "Reject",
+        "name": "Methods"
+      },
+      {
+        "summary": "An audio network counts swifts and is compared with two volunteers.",
+        "weaknesses": [
+          "No simple baseline is reported.",
+          "Disagreement between the volunteers is hidden in the average."
+        ],
+        "questions": [
+          "How does rain change the results?"
+        ],
+        "limitations": [
+          "Calling birds are not the same as birds present."
+        ],
+        "strengths": [
+          "Error bars throughout.",
+          "Clear figures."
+        ],
+        "scores": {
+          "Overall": [
+            6,
+            10
+          ],
+          "Soundness": [
+            3,
+            4
+          ],
+          "Presentation": [
+            3,
+            4
+          ]
+        },
+        "decision": "Accept",
+        "name": "Novelty"
+      },
+      {
+        "summary": "Monitoring of common swifts with one balcony microphone.",
+        "weaknesses": [
+          "Recordings after 21:00 are left out without a reason, though dusk is the busiest time."
+        ],
+        "questions": [
+          "Why stop at 21:00?"
+        ],
+        "limitations": [],
+        "strengths": [
+          "The counting protocol is described well."
+        ],
+        "scores": {
+          "Overall": [
+            5,
+            10
+          ],
+          "Soundness": [
+            2,
+            4
+          ],
+          "Presentation": [
+            4,
+            4
+          ]
+        },
+        "decision": "Reject",
+        "name": "Evidence"
+      }
+    ],
+    "located": {
+      "All recordings come from one balcony in one city. The claim that the method \"works in urban areas\" needs at least a second site, or a narrower claim.": {
+        "quote": {
+          "text": "These results show that the method works in urban areas.",
+          "page": 7
+        },
+        "action": "Record at a second site for a week, or write \"on one city balcony\" instead.",
+        "size": "major"
+      },
+      "The two volunteers disagreed on 14% of the recordings, but the paper only reports the error against their average. Say how close the model is to each of them.": {
+        "quote": {
+          "text": "We compare the model with the mean of both volunteers.",
+          "page": 4
+        },
+        "action": "Add one row to Table 2 with the error against each volunteer.",
+        "size": "minor"
+      },
+      "There is no simple baseline. Show what you get by counting calls above a loudness threshold, so readers can see what the network adds.": {
+        "quote": null,
+        "action": "Count calls above a loudness threshold on the same recordings and report the error next to yours.",
+        "size": "major"
+      },
+      "Train and test recordings are split at random, so clips from the same evening can land in both. Split by day and report the numbers again.": {
+        "quote": {
+          "text": "We split the 412 recordings at random into 80% for training and 20% for testing.",
+          "page": 5
+        },
+        "action": "Split by recording day, train again and replace the numbers in Table 2.",
+        "size": "major"
+      }
+    },
+    "claims": [
+      {
+        "claim": {
+          "text": "These results show that the method works in urban areas.",
+          "page": 7
+        },
+        "evidence": {
+          "text": "All recordings were made on one balcony in the old town.",
+          "page": 3
+        },
+        "verdict": "not shown",
+        "why": "One site cannot stand for urban areas in general."
+      },
+      {
+        "claim": {
+          "text": "The model counts as well as a trained volunteer.",
+          "page": 1
+        },
+        "evidence": {
+          "text": "Table 2: mean error of 1.8 birds against the average of two volunteers.",
+          "page": 6
+        },
+        "verdict": "partly",
+        "why": "The error is only given against the average, not against each volunteer."
+      },
+      {
+        "claim": {
+          "text": "Dusk recordings contain more calls than dawn recordings.",
+          "page": 6
+        },
+        "evidence": {
+          "text": "Figure 3: calls per minute at dawn and dusk, with error bars.",
+          "page": 6
+        },
+        "verdict": "supported",
+        "why": "The error bars in Figure 3 do not overlap."
+      }
+    ],
+    "closest": []
+  }
+}
