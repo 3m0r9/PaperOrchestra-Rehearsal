@@ -1,0 +1,32 @@
+name: Release
+
+# Run by hand. Prepares a draft from the apps that Build made and tested.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get the apps from the build of this commit
+        run: |
+          build=$(gh run list --workflow build.yml --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -z "$build" ]; then
+            echo "::error::Build has not passed for this commit yet. Wait for it, then run this again."
+            exit 1
+          fi
+          gh run download "$build" --dir parts
+          mkdir release
+          mv parts/*/* release/
+      - name: Prepare the draft
+        run: |
+          version=$(python3 -c "import rehearsal; print(rehearsal.VERSION)")
+          (cd release && sha256sum -- * > SHA256SUMS.txt)
+          gh release create "v$version" release/* --draft --target "$GITHUB_SHA" --title "PaperOrchestra Rehearsal $version" --notes-file docs/release-notes.md
